@@ -119,19 +119,37 @@ def format_errors(errors: list[dict]) -> str:
     return "\n".join(lines)
 
 
+# One pattern, so whichever of a string or a comment starts first wins.
+_STRINGS_AND_COMMENTS = re.compile(
+    r'"""(?:\\"""|[\s\S])*?"""|"(?:\\.|[^"\\\n\r])*"|#[^\n\r]*'
+)
+
+
 def is_mutation(document: str) -> bool:
-    """True if any operation in the document is a mutation."""
-    stripped = re.sub(r'"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"', '""', document)
-    stripped = re.sub(r"#[^\n]*", "", stripped)
-    depth, top_level = 0, []
-    for ch in stripped:
-        if ch == "{":
-            depth += 1
-        elif ch == "}":
-            depth -= 1
-        elif depth == 0:
-            top_level.append(ch)
-    return bool(re.search(r"\bmutation\b", "".join(top_level)))
+    """True unless every definition is recognisably a query or a fragment.
+
+    This guards --write, so malformed or unfamiliar documents count as writes.
+    """
+    text = _STRINGS_AND_COMMENTS.sub(" ", document)
+    if '"' in text:
+        return True
+    closers = {"{": "}", "(": ")", "[": "]"}
+    expected: list[str] = []
+    header, definitions = "", 0
+    for ch in text:
+        if ch in closers:
+            if ch == "{" and not expected:
+                if not re.fullmatch(r"((query|fragment)\b.*)?", header.strip(), re.S):
+                    return True
+                header = ""
+                definitions += 1
+            expected.append(closers[ch])
+        elif ch in "})]":
+            if not expected or expected.pop() != ch:
+                return True
+        elif not expected:
+            header += ch
+    return bool(expected or header.strip() or not definitions)
 
 
 def gql_raw(query: str, variables: dict | None = None) -> dict[str, Any]:
@@ -1658,7 +1676,7 @@ def cmd_gql(args: argparse.Namespace) -> None:
         print(json.dumps({"query": squash(query), "variables": variables}, indent=2))
         return
     if is_mutation(query) and not args.write:
-        sys.exit("This document is a mutation. Re-run with --write to execute it.")
+        sys.exit("This document is a mutation, or not clearly read-only. Re-run with --write to execute it.")
     response = gql_raw(query, variables)
     print(json.dumps(response, indent=2))
     if response.get("errors"):

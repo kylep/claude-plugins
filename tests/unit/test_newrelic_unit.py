@@ -21,6 +21,21 @@ pytestmark = pytest.mark.unit
         ('{ a(q: "} mutation {") }', False),
         ('{ a(q: """ } mutation { """) }', False),
         ("{ mutation }", False),
+        # A quote inside a comment must not hide what follows it.
+        ('# "\nmutation { a } # "', True),
+        ('# """\nmutation { a }\n# """', True),
+        # GraphQL ends a comment at a carriage return too.
+        ("# x\rmutation { a }", True),
+        ('{ a(q: """ \\""" } mutation { """) }', False),
+        ('{ a(q: "# not a comment") } mutation { b }', True),
+        ("query($f: F = {a: 1}) @d(x: {y: 2}) { a }", False),
+        ("fragment F on T { a } query { ...F }", False),
+        # Anything not recognised as read-only counts as a write.
+        ("subscription { a }", True),
+        ("{ a } }  mutation { b", True),
+        ('{ a(q: "unterminated) }', True),
+        ("{ a", True),
+        ("", True),
     ],
 )
 def test_is_mutation(document, expected):
