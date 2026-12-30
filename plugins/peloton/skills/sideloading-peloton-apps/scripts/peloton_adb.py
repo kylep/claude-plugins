@@ -114,11 +114,11 @@ def parse_host_port(value: str) -> tuple[str, int]:
     return m.group(1), int(m.group(2))
 
 
-def tmux_warning(platform: str = sys.platform) -> str | None:
+def tmux_warning(platform: str | None = None) -> str | None:
     """macOS's Local Network privacy permission silently drops LAN traffic
     from processes whose responsible process is a daemonized tmux server.
     Symptom: gateway pings fine, the bike's ARP entry stays incomplete."""
-    if platform == "darwin" and os.environ.get("TMUX"):
+    if (platform or sys.platform) == "darwin" and os.environ.get("TMUX"):
         return ("Running inside tmux on macOS: Local Network permission may "
                 "silently block the bike. If connect hangs or times out, run "
                 "this from a plain terminal window (not tmux).")
