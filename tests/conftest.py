@@ -33,6 +33,7 @@ SCRIPTS = {
     "cc_usage": _PT + "cc-usage/scripts/cc_usage.py",
     "bitwarden": _PT + "bitwarden-vault/scripts/bitwarden.py",
     "desktop": _PT + "macos-desktop-control/scripts/desktop.py",
+    "newrelic": _PT + "new-relic/scripts/newrelic.py",
     "strava": _PT + "strava/scripts/strava.py",
     "peloton_adb": "peloton/skills/sideloading-peloton-apps/scripts/peloton_adb.py",
 }

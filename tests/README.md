@@ -37,6 +37,7 @@ with `-m contract`, and each test auto-skips unless its credentials are present.
 | `ga4.py` | run-report, realtime | ✓ | ✓ | ✓ (read-only, auto-skip) |
 | `gsc.py` | search-analytics, inspect-url, list-sitemaps, submit-sitemap | ✓ | ✓ | ✓ (read-only, auto-skip) |
 | `openobserve.py` | search-logs, error-summary, recent-errors, list-streams, stream-schema, list-alerts, get-alert | ✓ | ✓ | ✓ (read-only) |
+| `newrelic.py` | NRQL/logs/usage/audit, entities/tags/traces, alerts, notifications, dashboards, synthetics, errors, changes, ingest, gql/schema | ✓ | ✓ | ✓ (read-only) |
 | `cc_usage.py` | daily, monthly, total | ✓ | ✓ | — (no API; reads local files) |
 | `bitwarden.py` | status, sync, list/get/create/edit/delete-item, generate-password, list-folders | ✓ | ✓ | ✓ (read-only) |
 | `desktop.py` | take, click, double-click, type | ✓ | ✓ | — (no API; local side effects) |
@@ -59,6 +60,7 @@ target so writes never land on a real resource.
 | `strava.py` | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN` | — (read-only) |
 | `discord.py` | `DISCORD_BOT_TOKEN` (+ `DISCORD_GUILD_ID` for list-channels) | `DISCORD_TEST_CHANNEL_ID` (a throwaway channel) |
 | `openobserve.py` | `O2_URL`, `O2_TOKEN`, `O2_ORG` | — |
+| `newrelic.py` | `NEW_RELIC_API_KEY` (+ `NEW_RELIC_ACCOUNT_ID` if several accounts are visible) | — (read-only) |
 | `ga4.py` | `GA4_PROPERTY_ID`, `GOOGLE_APPLICATION_CREDENTIALS` + `google-analytics-data` installed | — |
 | `gsc.py` | `GSC_SITE_URL` + OAuth `token.json` + `google-api-python-client` installed | — |
 | `bitwarden.py` | `BW_SESSION` + the `bw` CLI on `PATH` | — |
