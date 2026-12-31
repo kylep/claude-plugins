@@ -52,8 +52,8 @@
     {
       "name": "pai-tools",
       "source": "./plugins/pai-tools",
-      "description": "SDK-wrapper skills bundled with Python scripts: OpenRouter and Claude Code usage, Linear, Discord, Google News, GA4, Google Search Console, OpenObserve, New Relic, Bitwarden CLI, and macOS desktop control",
-      "version": "0.3.0",
+      "description": "SDK-wrapper skills bundled with Python scripts: OpenRouter and Claude Code usage, Linear, Discord, Google News, GA4, Google Search Console, OpenObserve, New Relic, NextDNS, Bitwarden CLI, and macOS desktop control",
+      "version": "0.4.0",
       "author": {
         "name": "Kyle Pericak",
         "email": "kyle@pericak.com",
@@ -69,6 +69,7 @@
         "google-search-console",
         "openobserve",
         "new-relic",
+        "nextdns",
         "bitwarden",
         "macos",
         "screenshot",

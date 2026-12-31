@@ -50,6 +50,7 @@ Refresh after I push: `/plugin marketplace update pai-plugins`.
 - **linear**: Linear GraphQL — list/get/create/update issues, comments, teams, projects
 - **strava**: Strava API v3 (read-only) — athlete/activities/clubs/gear/routes/segments/streams, auto-refreshing OAuth
 - **new-relic**: New Relic NerdGraph — NRQL, logs, entities, alerts, notifications, dashboards, synthetics, change tracking, plus event/metric/log ingest
+- **nextdns**: NextDNS — query logs, analytics, monthly quota, allow and deny lists, blocklists, app and category blocking, settings, rewrites
 - **cc-usage**: Claude Code spend and tokens from local session logs, with LiteLLM pricing
 
 ## Codex skills
